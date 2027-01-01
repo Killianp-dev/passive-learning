@@ -1,0 +1,15 @@
+[Unit]
+Description=Passive Learning : change de carte à intervalle régulier
+After=graphical-session.target
+PartOf=graphical-session.target
+# Pause : ce fichier empêche le timer de repartir à l'ouverture de session.
+ConditionPathExists=!%S/passive-learning/pause
+
+[Timer]
+# Intervalle choisi dans l'application : passive-learning-rotation.timer.d/intervalle.conf
+OnActiveSec=20min
+OnUnitActiveSec=20min
+AccuracySec=1s
+
+[Install]
+WantedBy=graphical-session.target

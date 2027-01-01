@@ -1,0 +1,10 @@
+[Unit]
+Description=Passive Learning : carte suivante
+After=graphical-session.target
+PartOf=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/passive-learning rotate
+TimeoutStartSec=90

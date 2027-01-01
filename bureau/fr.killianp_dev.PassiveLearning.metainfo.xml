@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>fr.killianp_dev.PassiveLearning</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Passive Learning</name>
+  <summary>Learn geography without noticing</summary>
+  <summary xml:lang="fr">Apprenez la géographie sans vous en rendre compte</summary>
+  <developer id="fr.killianp_dev">
+    <name>killianp</name>
+  </developer>
+  <description>
+    <p>Detailed maps take turns as your desktop wallpaper: continents, France, small states, time zones, latitude and longitude. A small widget shows the time left, changes the map or pauses the rotation. The maps and the interface are in French.</p>
+    <p xml:lang="fr">Des cartes détaillées se relaient sur le fond d'écran : continents, France, petits États, fuseaux horaires, latitude et longitude. Un petit widget indique le temps restant, change de carte ou met en pause.</p>
+    <p>With two screens, your own wallpaper stays on one of them and the maps take its colours on the other.</p>
+    <p xml:lang="fr">Avec deux écrans, votre image reste sur l'un et les cartes prennent ses couleurs sur l'autre.</p>
+  </description>
+  <url type="homepage">https://github.com/Killianp-dev/passive-learning</url>
+  <url type="bugtracker">https://github.com/Killianp-dev/passive-learning/issues</url>
+  <url type="vcs-browser">https://github.com/Killianp-dev/passive-learning</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A wallpaper on one screen, a map in its colours on the other</caption>
+      <caption xml:lang="fr">Une image sur un écran, une carte dans ses couleurs sur l'autre</caption>
+      <image>https://raw.githubusercontent.com/Killianp-dev/passive-learning/main/captures/bureau-orange.jpg</image>
+    </screenshot>
+    <screenshot>
+      <caption>The window: wallpaper, colour of the maps, rotation</caption>
+      <caption xml:lang="fr">La fenêtre : fond, couleur des cartes, rotation</caption>
+      <image>https://raw.githubusercontent.com/Killianp-dev/passive-learning/main/captures/fenetre.png</image>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">fr.killianp_dev.PassiveLearning.desktop</launchable>
+  <provides>
+    <binary>passive-learning</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2027-01-01">
+      <description>
+        <p>First public release.</p>
+        <p xml:lang="fr">Première version publique.</p>
+      </description>
+    </release>
+  </releases>
+</component>

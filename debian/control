@@ -1,0 +1,51 @@
+Source: passive-learning
+Section: education
+Priority: optional
+Maintainer: killianp <contact@killianp-dev.fr>
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-python3,
+               python3
+Build-Depends-Indep: appstream <!nocheck>,
+                     desktop-file-utils <!nocheck>,
+                     gir1.2-adw-1 <!nocheck>,
+                     gir1.2-gtk-4.0 <!nocheck>,
+                     gsettings-desktop-schemas <!nocheck>,
+                     python3-gi <!nocheck>,
+                     python3-pil <!nocheck>
+Standards-Version: 4.7.4
+Homepage: https://github.com/Killianp-dev/passive-learning
+Vcs-Browser: https://github.com/Killianp-dev/passive-learning
+Vcs-Git: https://github.com/Killianp-dev/passive-learning.git
+
+Package: passive-learning
+Architecture: all
+Depends: dconf-gsettings-backend | gsettings-backend,
+         fonts-noto-core,
+         gir1.2-adw-1 (>= 1.7),
+         gir1.2-gtk-3.0,
+         gir1.2-gtk-4.0 (>= 4.14),
+         gsettings-desktop-schemas,
+         libnotify-bin,
+         python3-cairo,
+         python3-geopandas (>= 1.0),
+         python3-gi,
+         python3-gi-cairo,
+         python3-matplotlib,
+         python3-numpy,
+         python3-pil,
+         python3-pyogrio,
+         python3-shapely (>= 2.0),
+         xwayland,
+         ${misc:Depends},
+         ${python3:Depends}
+Recommends: gnome-shell
+Description: map wallpapers that change through the day, to learn geography
+ Passive Learning shows 13 detailed maps as the desktop wallpaper of a GNOME
+ session, one after the other: continents, France, small states, time zones,
+ latitude and longitude. A small widget on the desktop shows the time left,
+ changes the map or pauses the rotation.
+ .
+ With two screens, the maps stay on one of them and your own wallpaper on the
+ other; the maps are redrawn in its colours, and in the shape of the screen.
+ .
+ The maps and the interface are in French.

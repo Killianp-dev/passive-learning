@@ -1,0 +1,10 @@
+[Unit]
+Description=Passive Learning : dessin des cartes
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/passive-learning render
+Nice=15
+IOSchedulingClass=idle
+# Si la mémoire manque, c'est ce dessin qui s'arrête, pas le reste de la session.
+OOMScoreAdjust=800

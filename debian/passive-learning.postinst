@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# After an upgrade, sessions that use the widget switch to the new one.
+if [ "$1" = configure ] && [ -n "$2" ] && [ -d /run/systemd/system ]; then
+    deb-systemd-invoke --user daemon-reload >/dev/null 2>&1 || true
+    deb-systemd-invoke --user restart passive-learning-widget.service >/dev/null 2>&1 || true
+fi

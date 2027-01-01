@@ -1,0 +1,45 @@
+.TH PASSIVE\-LEARNING 1 "January 2027" "Passive Learning 1.0.0"
+.SH NAME
+passive\-learning \- map wallpapers that change through the day
+.SH SYNOPSIS
+.B passive\-learning
+.RI [ command ]
+.SH DESCRIPTION
+Without a command, opens the window of the application. Nothing changes on the desktop until the rotation is
+turned on, from the window or with
+.BR "passive\-learning enable" .
+.SH COMMANDS
+.TP
+.B enable
+Turn on the rotation and the widget for the current user. The current wallpaper is remembered.
+.TP
+.B disable
+Turn everything off and put the previous wallpaper back.
+.TP
+.B rotate
+Show the next map. Run by the timer.
+.TP
+.B refresh
+Compose the wallpaper again with the same map.
+.TP
+.B render
+Draw the missing maps in the current colour. Run by a service.
+.TP
+.B widget
+Run the desktop widget. Run by a service.
+.TP
+.B \-\-version
+Print the version.
+.SH FILES
+.TP
+.I ~/.config/passive\-learning/config.json
+Settings.
+.TP
+.I ~/.local/state/passive\-learning/
+Current map, pause, place of the widget, previous wallpaper.
+.TP
+.I ~/.cache/passive\-learning/
+Coloured maps. Can be deleted.
+.SH SEE ALSO
+.BR systemctl (1),
+.BR journalctl (1)

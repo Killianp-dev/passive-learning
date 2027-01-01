@@ -1,0 +1,6 @@
+passive-learning (1.0.0) resolute; urgency=medium
+
+  * First public release: 13 map wallpapers in rotation, desktop widget,
+    map colours taken from the wallpaper of the other screen.
+
+ -- killianp <contact@killianp-dev.fr>  Fri, 01 Jan 2027 17:00:00 +0100

@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+export PYTHONDONTWRITEBYTECODE = 1
+
+%:
+	dh $@
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	python3 -m unittest discover -s tests
+	desktop-file-validate bureau/*.desktop
+	appstreamcli validate --no-net bureau/*.metainfo.xml
+endif
+
+# The timer and the widget are turned on by each person, from the application.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable

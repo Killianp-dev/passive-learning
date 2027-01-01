@@ -1,0 +1,12 @@
+[Unit]
+Description=Passive Learning : widget du bureau
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/passive-learning widget
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

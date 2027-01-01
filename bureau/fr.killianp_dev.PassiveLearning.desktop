@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Passive Learning
+GenericName=Map Wallpapers
+GenericName[fr]=Cartes en fond d'écran
+Comment=Learn geography without noticing
+Comment[fr]=Apprenez la géographie sans vous en rendre compte
+Exec=passive-learning
+Icon=fr.killianp_dev.PassiveLearning
+Categories=Education;Geography;GTK;
+Keywords=map;geography;wallpaper;background;learning;
+Keywords[fr]=carte;géographie;fond;écran;apprentissage;
+StartupNotify=true
+StartupWMClass=fr.killianp_dev.PassiveLearning

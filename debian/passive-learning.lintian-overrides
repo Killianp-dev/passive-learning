@@ -1,0 +1,2 @@
+# fonts-noto-extra weighs 330 MB for the three files used here.
+passive-learning: duplicate-font-file *
