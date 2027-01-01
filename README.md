@@ -21,10 +21,11 @@ Il faut **Ubuntu 26.04 LTS ou plus récent**, avec son bureau d'origine (GNOME).
 ## Installer
 
 ```bash
-cd /tmp
-wget https://github.com/Killianp-dev/passive-learning/releases/download/v1.0.0/passive-learning_1.0.0_all.deb
-sudo apt install ./passive-learning_1.0.0_all.deb
+sudo add-apt-repository ppa:killianp-dev/passive-learning
+sudo apt install passive-learning
 ```
+
+Les nouvelles versions arrivent ensuite avec les mises à jour du système. On peut aussi télécharger le paquet seul dans les [versions publiées](https://github.com/Killianp-dev/passive-learning/releases), mais il ne se mettra pas à jour tout seul.
 
 Ouvrir ensuite **Passive Learning** depuis le menu des applications et cliquer sur « Commencer ». Rien ne change sur le bureau avant ce clic.
 
@@ -68,7 +69,7 @@ passive_learning/         l'application
   fenetre.py, widget.py   ce qu'on voit
 cartes/                   cartes d'origine, générateur (generate_cartes.py, _gen/), données (_data/)
 systemd/, bureau/         unités, lanceur, icône, fiche AppStream
-outils/                   construire.sh : le paquet ; alleger_donnees.py : _data/ à partir de Natural Earth
+outils/                   construire.sh : le paquet ; envoyer.sh : vers le PPA ; alleger_donnees.py : _data/ à partir de Natural Earth
 debian/                   le paquet
 ```
 
