@@ -36,6 +36,12 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.2.1" date="2027-01-01">
+      <description>
+        <p>36 wallpapers in 4K come with the application: landscapes drawn for it, and a selection from GNOME, KDE and Ubuntu.</p>
+        <p xml:lang="fr">36 fonds 4K sont livrés avec l'application : des paysages dessinés pour elle, et une sélection de ceux de GNOME, de KDE et d'Ubuntu.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2027-01-01">
       <description>
         <p>First public release.</p>

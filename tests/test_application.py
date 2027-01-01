@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 _ISOLE = tempfile.TemporaryDirectory()
-for _v in ("XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME"):
+for _v in ("XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME"):
     os.environ[_v] = f"{_ISOLE.name}/{_v}"
 os.environ["GSETTINGS_BACKEND"] = "memory"  # le fond d'écran réel n'est jamais touché
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -202,6 +202,35 @@ class Ajout(unittest.TestCase):
         (source / "a.png").write_bytes(b"deux")
         self.assertTrue(fenetre.copier(source / "a.png", fonds))
         self.assertEqual({f.name: f.read_bytes() for f in fonds.iterdir()}, {"a.png": b"un", "a (2).png": b"deux"})
+
+    def test_fonds_proposes(self):
+        from passive_learning import FONDS, fenetre
+        livres, credits = fenetre.lister_fonds(FONDS), fenetre.credits_fonds()
+        self.assertEqual(len(livres), 36)
+        for f in livres:
+            with Image.open(f) as image:
+                self.assertEqual(image.size, (3840, 2160), f.name)
+        self.assertLessEqual(set(credits), {f.stem for f in livres})
+        for nom, credit in credits.items():
+            self.assertEqual(set(credit), {"titre", "auteur", "licence", "source"}, nom)
+        dossier = Path(tempfile.mkdtemp(dir=_ISOLE.name))
+        cfg = config.DEFAUT | {"dossier_fonds": str(dossier)}
+        proposes = fenetre.fonds_proposes(cfg)
+        self.assertEqual(sorted(proposes[fenetre.LIVRES]), sorted(livres))
+        self.assertEqual(len([f for f in proposes[fenetre.LIVRES][:4] if f.stem not in credits]), 4)
+        (dossier / "a.png").write_bytes(b"un")
+        fenetre.copier(livres[1], dossier)  # déjà livré : une seule vignette
+        self.assertEqual(fenetre.fonds_proposes(cfg)[fenetre.SIENS], [dossier / "a.png"])
+        locaux = Path(tempfile.mkdtemp(dir=_ISOLE.name))
+        (locaux / "b.png").write_bytes(b"deux")
+        fenetre.copier(livres[2], locaux)
+        with mock.patch.object(config, "FONDS_LOCAUX", locaux):
+            self.assertEqual(fenetre.fonds_proposes(cfg)[fenetre.LIVRES], proposes[fenetre.LIVRES] + [locaux / "b.png"])
+        vide = fenetre.dossier_fonds(config.DEFAUT)
+        self.assertEqual(vide.name, "Passive Learning")
+        self.assertEqual(fenetre.lister_fonds(Path(_ISOLE.name) / "absent"), [])
+        self.assertEqual(fenetre.titre_fond(FONDS / "nuit-etoilee.jpg"), "Nuit étoilée")
+        self.assertEqual(fenetre.titre_fond(FONDS / "altai.jpg"), "Altai, par Alesya Khoteeva")
 
 
 class Rotation(unittest.TestCase):

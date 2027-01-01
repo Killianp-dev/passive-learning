@@ -1,0 +1,194 @@
+{
+ "adwaita": {
+  "titre": "Adwaita",
+  "auteur": "Jakub Steiner",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "amber-nuit": {
+  "titre": "Amber, version sombre",
+  "auteur": "David Lapshin",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "amber-jour": {
+  "titre": "Amber, version claire",
+  "auteur": "David Lapshin",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "curvy": {
+  "titre": "Curvy",
+  "auteur": "Jakub Steiner",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "fold": {
+  "titre": "Fold",
+  "auteur": "Jakub Steiner",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "glass-chip": {
+  "titre": "Glass chip",
+  "auteur": "Jakub Steiner",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "sheet": {
+  "titre": "Swoosh",
+  "auteur": "Jakub Steiner",
+  "licence": "CC-BY-SA-3.0",
+  "source": "https://gitlab.gnome.org/GNOME/gnome-backgrounds"
+ },
+ "altai": {
+  "titre": "Altai",
+  "auteur": "Alesya Khoteeva",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "cluster": {
+  "titre": "Cluster",
+  "auteur": "Ken Vermette",
+  "licence": "LGPL-3",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "honeywave": {
+  "titre": "Honeywave",
+  "auteur": "Ken Vermette",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "kokkini": {
+  "titre": "Kokkini",
+  "auteur": "Ken Vermette",
+  "licence": "LGPL-3",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "milkyway": {
+  "titre": "Milky Way",
+  "auteur": "ruvkr",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "opal": {
+  "titre": "Opal",
+  "auteur": "Ken Vermette",
+  "licence": "LGPL-3",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "shell": {
+  "titre": "Shell",
+  "auteur": "Lucas Andrade",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "volna": {
+  "titre": "Volna",
+  "auteur": "Nikita Babin",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://github.com/KDE/plasma-workspace-wallpapers"
+ },
+ "ubuntu-26.04": {
+  "titre": "Ubuntu 26.04",
+  "auteur": "Canonical",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "vor": {
+  "titre": "Vor",
+  "auteur": "manuej",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "anomaly": {
+  "titre": "Anomaly",
+  "auteur": "iryge",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "canvas": {
+  "titre": "Canvas",
+  "auteur": "Roy Tanck",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "jammy": {
+  "titre": "Jammy Jellyfish",
+  "auteur": "Hiking93",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "twin-brothers": {
+  "titre": "Twin brothers",
+  "auteur": "rubenslp",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "low-poly-raccoon": {
+  "titre": "Low poly raccoon",
+  "auteur": "Vladimir Moskalenko",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "raccoon": {
+  "titre": "Raccoon",
+  "auteur": "jdituicha",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "ubuntu-coffee-mug": {
+  "titre": "Ubuntu coffee mug",
+  "auteur": "ezspain",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "little-numbat-boy": {
+  "titre": "Little numbat boy",
+  "auteur": "azskalt",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "monument-valley": {
+  "titre": "Monument Valley",
+  "auteur": "orbitelambda",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "provence": {
+  "titre": "Province of the south of France",
+  "auteur": "orbitelambda",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "mirror": {
+  "titre": "Mirror",
+  "auteur": "Uday Nakade",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "fuji-san": {
+  "titre": "Fuji-san",
+  "auteur": "amaral",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "big-dipper": {
+  "titre": "Big Dipper",
+  "auteur": "mizuno-as",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "winter-grand-triangle": {
+  "titre": "Winter Grand Triangle",
+  "auteur": "mizuno-as",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ },
+ "bluebells": {
+  "titre": "Bluebells suspended in time",
+  "auteur": "mendhak",
+  "licence": "CC-BY-SA-4.0",
+  "source": "https://launchpad.net/ubuntu/+source/ubuntu-wallpapers"
+ }
+}

@@ -45,7 +45,9 @@ Dans l'autre ordre, la dernière carte reste affichée ; il suffit alors de choi
 
 - Avec un seul écran branché, c'est toujours Singlescreen ; Dualscreen revient de lui-même quand on rebranche le second.
 - Une nouvelle couleur s'applique d'abord à la carte affichée, puis aux autres en arrière-plan : comptez quelques minutes sur une petite machine. Les 6 dernières couleurs sont gardées.
-- « Ajouter des images… » copie des fonds dans le dossier choisi (Images, par défaut).
+- 36 fonds 4K sont livrés avec l'application : 4 paysages dessinés pour elle, et une sélection libre de fonds de GNOME, de KDE et d'Ubuntu. Vos images viennent à la suite.
+- « Ajouter des images… » copie des fonds dans votre dossier, vide au départ (`Images/Passive Learning`, modifiable).
+- Des images placées dans `~/.local/share/passive-learning/fonds` rejoignent la collection, sur ce PC seulement.
 
 **Widget**, sur la carte : clic pour l'ouvrir ou le replier, clic ailleurs pour le replier, glisser pour le déplacer, double-clic pour le remettre à sa place. Il affiche le temps restant, change de carte, met en pause.
 
@@ -68,8 +70,9 @@ passive_learning/         l'application
   pilote.py               commandes communes à la fenêtre et au widget
   fenetre.py, widget.py   ce qu'on voit
 cartes/                   cartes d'origine, générateur (generate_cartes.py, _gen/), données (_data/)
+fonds/                    fonds livrés avec l'application ; auteurs et licences dans credits.json
 systemd/, bureau/         unités, lanceur, icône, fiche AppStream
-outils/                   construire.sh : le paquet ; envoyer.sh : vers le PPA ; alleger_donnees.py : _data/ à partir de Natural Earth
+outils/                   construire.sh : le paquet ; envoyer.sh : vers le PPA ; alleger_donnees.py : _data/ à partir de Natural Earth ; dessiner_paysages.py : les paysages de fonds/
 debian/                   le paquet
 ```
 

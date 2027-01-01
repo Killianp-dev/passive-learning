@@ -83,6 +83,8 @@ def appliquer(avancer: bool = False) -> dict:
         pose = fond.poser(image)
         apercu = config.CACHE / "apercu.jpg"
         brouillon = apercu.with_suffix(".tmp")
+        if seul:  # la même carte partout : la montrer une fois suffit
+            image = image.crop((porteur.x, porteur.y, porteur.x + porteur.l, porteur.y + porteur.h))
         image.thumbnail((1600, 900), Image.LANCZOS)
         image.save(brouillon, "JPEG", quality=88)
         brouillon.replace(apercu)

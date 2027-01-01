@@ -19,6 +19,7 @@ def _xdg(variable: str, defaut: str) -> Path:
 CONFIG = _xdg("XDG_CONFIG_HOME", ".config") / "config.json"
 ETAT = _xdg("XDG_STATE_HOME", ".local/state")
 CACHE = _xdg("XDG_CACHE_HOME", ".cache")
+FONDS_LOCAUX = _xdg("XDG_DATA_HOME", ".local/share") / "fonds"  # complète la collection livrée, sur ce PC seulement
 COMPOSITION = ETAT / "composition.json"  # ce qui est à l'écran : écrit par la rotation, lu par la fenêtre et le widget
 DEMANDE = ETAT / "demande"  # carte choisie à la main, pour la prochaine exécution de la rotation
 PAUSE = ETAT / "pause"  # lu aussi par le timer (ConditionPathExists)

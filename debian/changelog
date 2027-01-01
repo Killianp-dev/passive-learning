@@ -1,3 +1,12 @@
+passive-learning (1.2.1) resolute; urgency=medium
+
+  * 36 wallpapers in 4K come with the application: four landscapes drawn
+    for it, and a selection from GNOME, KDE and Ubuntu.
+  * Personal images now have their own folder, empty at first.
+  * With the same map on every screen, the preview shows it once.
+
+ -- killianp <contact@killianp-dev.fr>  Fri, 01 Jan 2027 19:16:50 +0100
+
 passive-learning (1.0.0) resolute; urgency=medium
 
   * First public release: 13 map wallpapers in rotation, desktop widget,

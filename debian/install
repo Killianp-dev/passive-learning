@@ -1,6 +1,7 @@
 passive-learning usr/share/passive-learning
 passive_learning usr/share/passive-learning
 cartes usr/share/passive-learning
+fonds usr/share/passive-learning
 systemd/* usr/lib/systemd/user
 bureau/*.desktop usr/share/applications
 bureau/*.metainfo.xml usr/share/metainfo

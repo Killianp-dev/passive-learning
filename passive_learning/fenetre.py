@@ -14,13 +14,15 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 from PIL import Image, ImageOps  # noqa: E402
 
-from . import CARTES, __version__, config, couleurs, pilote, rendu, session  # noqa: E402
+from . import CARTES, FONDS, __version__, config, couleurs, pilote, rendu, session  # noqa: E402
 
 IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".avif"}
 VIGNETTE = (240, 135)
+LIVRES, SIENS = "Collection", "Vos images"
+ACCENTS = {"crepuscule-magenta": "Crépuscule magenta", "nuit-etoilee": "Nuit étoilée"}
 
 CSS = """
 .apercu { border-radius: 12px; }
@@ -34,7 +36,7 @@ CSS = """
 
 def dossier_fonds(cfg: dict) -> Path:
     images = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
-    return Path(cfg["dossier_fonds"] or images or Path.home())
+    return Path(cfg["dossier_fonds"] or Path(images or Path.home()) / config.NOM)  # à elle : vide au départ
 
 
 def lister_fonds(dossier: Path) -> list[Path]:
@@ -43,6 +45,34 @@ def lister_fonds(dossier: Path) -> list[Path]:
                       key=lambda f: f.name.lower())
     except OSError:
         return []
+
+
+def identiques(a: Path, b: Path) -> bool:
+    try:
+        return a == b or (a.stat().st_size == b.stat().st_size and filecmp.cmp(a, b, shallow=False))
+    except OSError:
+        return False
+
+
+def credits_fonds() -> dict[str, dict]:
+    """Nom du fichier → titre, auteur, licence et source, pour les fonds livrés qui viennent d'ailleurs."""
+    return config.lire_json(FONDS / "credits.json", {})
+
+
+def fonds_proposes(cfg: dict) -> dict[str, list[Path]]:
+    """Rubrique → images. Un fond livré, copié dans le dossier de la personne, n'est montré qu'une fois."""
+    rang = {nom: n for n, nom in enumerate(credits_fonds())}
+    livres = sorted(lister_fonds(FONDS), key=lambda f: rang.get(f.stem, -1))  # nos paysages d'abord
+    livres += [f for f in lister_fonds(config.FONDS_LOCAUX) if not any(identiques(f, livre) for livre in livres)]
+    siens = [f for f in lister_fonds(dossier_fonds(cfg)) if not any(identiques(f, livre) for livre in livres)]
+    return {LIVRES: livres, SIENS: siens}
+
+
+def titre_fond(image: Path) -> str:
+    if image.parent != FONDS:
+        return image.name
+    credit = credits_fonds().get(image.stem)
+    return f"{credit['titre']}, par {credit['auteur']}" if credit else ACCENTS.get(image.stem) or config.nom(image.stem)
 
 
 def vignette(image: Path) -> Path | None:
@@ -177,6 +207,9 @@ class Fenetre(Adw.ApplicationWindow):
             "Communes : Insee, 2023 (Licence Ouverte)\nPopulations : ONU, World Population Prospects 2024\n"
             "Religions : Pew Research Center, 2020. Pew Research Center bears no responsibility for the analyses or "
             "interpretations of the data presented here."))
+        dialogue.add_legal_section("Fonds d'écran", None, Gtk.License.CUSTOM, GLib.markup_escape_text("\n".join(
+            ["Paysages : killianp (GPL-3)", *(f"{c['titre']} : {c['auteur']} ({c['licence']})" for c in credits_fonds().values()),
+             "Recadrés et convertis au format 4K. Sources : fonds de GNOME, de KDE Plasma et d'Ubuntu."])))
         dialogue.present(self)
 
     def _entete(self) -> Adw.HeaderBar:
@@ -200,7 +233,11 @@ class Fenetre(Adw.ApplicationWindow):
                        margin_top=12, margin_bottom=24, margin_start=12, margin_end=12)
         self.apercu = Gtk.Picture(content_fit=Gtk.ContentFit.CONTAIN, css_classes=["apercu"], can_shrink=True,
                                   halign=Gtk.Align.CENTER, overflow=Gtk.Overflow.HIDDEN, height_request=200, alternative_text="Aperçu des écrans")
-        page.append(self.apercu)
+        haut = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.partout = Gtk.Label(css_classes=["dim-label", "caption"], visible=False)
+        haut.append(self.apercu)
+        haut.append(self.partout)
+        page.append(haut)
         page.append(self._disposition())
         page.append(self._rotation())
         page.append(self._couleur())
@@ -263,15 +300,27 @@ class Fenetre(Adw.ApplicationWindow):
         actions.append(ajouter)
         actions.append(ouvrir)
         self.groupe_fonds.set_header_suffix(actions)
-        self.grille = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.SINGLE, min_children_per_line=2, max_children_per_line=5,
-                                  homogeneous=True, css_classes=["fonds"], activate_on_single_click=True)
-        self.grille.connect("child-activated", lambda _g, enfant: self.choisir_fond(enfant.fichier))
-        self.sans_fond = Gtk.Label(label="Aucune image dans ce dossier.", css_classes=["dim-label"], margin_top=12, visible=False)
-        boite = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        boite.append(self.grille)
+        self.sans_fond = Gtk.Label(label="Rien pour l'instant. « Ajouter des images… » les copie ici.", css_classes=["dim-label"], margin_top=12,
+                                   margin_bottom=12, wrap=True, visible=False)
+        boite = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self.rubriques: dict[str, tuple[Gtk.Label, Gtk.FlowBox]] = {}
+        for titre in (LIVRES, SIENS):
+            etiquette = Gtk.Label(label=titre, xalign=0, css_classes=["heading"], margin_top=12, ellipsize=Pango.EllipsizeMode.MIDDLE)
+            grille = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.SINGLE, min_children_per_line=2, max_children_per_line=5,
+                                 homogeneous=True, css_classes=["fonds"], activate_on_single_click=True)
+            grille.connect("child-activated", self.fond_clique)
+            self.rubriques[titre] = etiquette, grille
+            boite.append(etiquette)
+            boite.append(grille)
         boite.append(self.sans_fond)
         self.groupe_fonds.add(boite)
         return self.groupe_fonds
+
+    def fond_clique(self, grille: Gtk.FlowBox, enfant: Gtk.FlowBoxChild) -> None:
+        for _, autre in self.rubriques.values():
+            if autre is not grille:
+                autre.unselect_all()
+        self.choisir_fond(enfant.fichier)
 
     def _cartes(self) -> Gtk.Widget:
         groupe = Adw.PreferencesGroup()
@@ -323,6 +372,8 @@ class Fenetre(Adw.ApplicationWindow):
 
         ecrans = p.composition.get("ecrans", [])
         self.seul = config.seul(p.cfg, len(ecrans))
+        self.partout.set_visible(self.seul and len(ecrans) > 1)
+        self.partout.set_label(f"Affichée sur vos {len(ecrans)} écrans")
         dual = self.disposition.get_toggle_by_name("dual")
         self.silence = True
         dual.set_enabled(len(ecrans) > 1)  # avant le choix : un bouton inactif ne peut pas être sélectionné
@@ -435,23 +486,28 @@ class Fenetre(Adw.ApplicationWindow):
     def charger_fonds(self) -> None:
         cfg = self.pilote.cfg
         dossier = dossier_fonds(cfg)
-        self.groupe_fonds.set_description(GLib.markup_escape_text(str(dossier).replace(str(Path.home()), "~", 1)))
-        fonds = lister_fonds(dossier)
-        self.grille.remove_all()
-        self.sans_fond.set_visible(not fonds)
+        rubriques = fonds_proposes(cfg)
+        fonds = [fond for images in rubriques.values() for fond in images]
+        actuel = Path(cfg["fond"]) if cfg["fond"] else None
+        choisi = next((f for f in fonds if f == actuel), None) or next((f for f in fonds if actuel and identiques(f, actuel)), None)
+        for titre, (etiquette, grille) in self.rubriques.items():
+            grille.remove_all()
+            etiquette.set_visible(bool(rubriques[titre]) or titre == SIENS)
+        self.rubriques[SIENS][0].set_label(f"{SIENS} · " + str(dossier).replace(str(Path.home()), "~", 1))
+        self.sans_fond.set_visible(not rubriques[SIENS])
         self.calcul += 1
         numero = self.calcul
         enfants = {}
-        for fond in fonds:
-            image = Gtk.Picture(content_fit=Gtk.ContentFit.COVER, alternative_text=fond.stem, overflow=Gtk.Overflow.HIDDEN)
+        for fond, grille in ((f, self.rubriques[titre][1]) for titre, images in rubriques.items() for f in images):
+            image = Gtk.Picture(content_fit=Gtk.ContentFit.COVER, alternative_text=titre_fond(fond), overflow=Gtk.Overflow.HIDDEN)
             image.set_size_request(120, 92)
             # Sans limite, la grille se règle sur la taille réelle de l'image et n'affiche que deux colonnes.
-            enfant = Gtk.FlowBoxChild(child=Adw.Clamp(maximum_size=165, tightening_threshold=165, child=image), tooltip_text=fond.name)
+            enfant = Gtk.FlowBoxChild(child=Adw.Clamp(maximum_size=165, tightening_threshold=165, child=image), tooltip_text=titre_fond(fond))
             enfant.fichier = str(fond)
             enfants[fond] = (enfant, image)
-            self.grille.append(enfant)
-            if str(fond) == cfg["fond"]:
-                self.grille.select_child(enfant)
+            grille.append(enfant)
+            if fond == choisi:
+                grille.select_child(enfant)
 
         def remplir():
             for fond in fonds:
